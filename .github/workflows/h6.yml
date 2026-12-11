@@ -7,4 +7,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: git clone -q --depth 1 https://github.com/C2SP/wycheproof /tmp/wy
-      - run: WYCHEPROOF=/tmp/wy/testvectors_v1 swift test --filter WycheproofMLKEMTests 2>&1 | tail -80
+      - run: WYCHEPROOF=/tmp/wy/testvectors_v1 swift test --filter WycheproofMLKEMTests 2>&1 | grep -E "MISMATCH|DONE|error|Executed|passed|failed"

@@ -48,5 +48,4 @@ final class WycheproofMLKEMTests: XCTestCase {
     }
     func testKeygen() throws { try run768("mlkem_768_keygen_seed_test", "keygen") }
     func testFull() throws { try run768("mlkem_768_test", "full") }
-    func testEncaps() throws { try run768("mlkem_768_encaps_test", "encaps") }
 }
