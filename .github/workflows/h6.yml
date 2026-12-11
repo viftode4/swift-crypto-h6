@@ -1,0 +1,10 @@
+name: h6-mlkem
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone -q --depth 1 https://github.com/C2SP/wycheproof /tmp/wy
+      - run: WYCHEPROOF=/tmp/wy/testvectors_v1 swift test --filter WycheproofMLKEMTests 2>&1 | tail -80
